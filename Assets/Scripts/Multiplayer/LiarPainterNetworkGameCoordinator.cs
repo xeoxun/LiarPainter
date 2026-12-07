@@ -139,7 +139,6 @@ public sealed class LiarPainterNetworkGameCoordinator : NetworkBehaviour
     private void BindDrawingCanvas()
     {
         drawingCanvas = GetComponentInChildren<DrawingCanvasLineRenderer>(true);
-        if (drawingCanvas == null) drawingCanvas = FindFirstObjectByType<DrawingCanvasLineRenderer>();
         if (drawingCanvas == null) return;
         drawingCanvas.NetworkStrokeCompleted += HandleLocalNetworkStroke;
         drawingCanvas.NetworkStrokeUpdated += HandleLocalNetworkStroke;

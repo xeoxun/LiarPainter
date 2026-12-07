@@ -41,7 +41,7 @@ public sealed class DrawingCanvasLineRenderer : MonoBehaviour, IPointerDownHandl
     private Canvas rootCanvas;
     private Camera drawingCamera;
     private RenderTexture drawingTexture;
-    private RawImage outputImage;
+    [SerializeField] private RawImage outputImage;
     private Transform strokeContainer;
     private LineRenderer currentLine;
     private Material lineMaterial;
@@ -135,7 +135,6 @@ public sealed class DrawingCanvasLineRenderer : MonoBehaviour, IPointerDownHandl
         };
         drawingTexture.Create();
 
-        outputImage = transform.Find("LineRendererOutput")?.GetComponent<RawImage>();
         if (outputImage == null)
         {
             Debug.LogError("DrawingCanvas requires an authored LineRendererOutput RawImage.", this);

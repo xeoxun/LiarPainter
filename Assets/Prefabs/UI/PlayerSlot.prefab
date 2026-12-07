@@ -185,7 +185,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 270213720983332179}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -195,8 +195,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 260, y: 65}
-  m_SizeDelta: {x: 140, y: 55}
+  m_AnchoredPosition: {x: 240, y: 65}
+  m_SizeDelta: {x: 120, y: 55}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8382737015113878082
 CanvasRenderer:
@@ -606,7 +606,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC900\uBE44\uD558\uAE30"
+  m_text: "\uC900\uBE44"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef4347caaa56f1f4ebe405fd91f71b78, type: 2}
   m_sharedMaterial: {fileID: 7435741753330108740, guid: ef4347caaa56f1f4ebe405fd91f71b78, type: 2}
@@ -726,7 +726,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 400, y: 200}
+  m_SizeDelta: {x: 380, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6852375494879083416
 CanvasRenderer:
@@ -813,7 +813,7 @@ MonoBehaviour:
   startGameButton: {fileID: 2394621599787244119}
   privateRoleText: {fileID: 9166233631883415616}
   privateKeywordText: {fileID: 2611979966061875260}
-  warningText: {fileID: 0}
+  warningText: {fileID: 4349064024491217785}
   voteButton: {fileID: 2499602405590628099}
   voteCountText: {fileID: 9075785064975831819}
 --- !u!1 &3077965722805061782
@@ -881,7 +881,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC2DC\uC791\uD558\uAE30"
+  m_text: "\uC2DC\uC791\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef4347caaa56f1f4ebe405fd91f71b78, type: 2}
   m_sharedMaterial: {fileID: 7435741753330108740, guid: ef4347caaa56f1f4ebe405fd91f71b78, type: 2}
@@ -908,7 +908,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
+  m_fontSize: 25
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -988,7 +988,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -40, y: 40}
-  m_SizeDelta: {x: 80, y: 40}
+  m_SizeDelta: {x: 60, y: 40}
   m_Pivot: {x: 1, y: 0}
 --- !u!222 &2366195244177054702
 CanvasRenderer:
@@ -1021,13 +1021,13 @@ MonoBehaviour:
   m_text: "0\uD45C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef4347caaa56f1f4ebe405fd91f71b78, type: 2}
-  m_sharedMaterial: {fileID: 2358300129914266280, guid: bb1ef905a4c72874fb20a3dad6186655, type: 2}
+  m_sharedMaterial: {fileID: 7435741753330108740, guid: ef4347caaa56f1f4ebe405fd91f71b78, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278792145
+    rgba: 4278193151
   m_fontColor: {r: 1, g: 0.044800483, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1045,7 +1045,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25
+  m_fontSize: 33.3
   m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1087,7 +1087,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &4001455542191851631
@@ -1264,8 +1264,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 110, y: 65}
-  m_SizeDelta: {x: 140, y: 55}
+  m_AnchoredPosition: {x: 100, y: 65}
+  m_SizeDelta: {x: 120, y: 55}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1819348034726480896
 CanvasRenderer:
@@ -1976,7 +1976,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
+  m_fontSize: 22
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1

@@ -20,12 +20,6 @@ public sealed class NicknamePopupController : MonoBehaviour
 
     private void Awake()
     {
-        if (popup == null) popup = transform.Find("NicknamePopup")?.gameObject;
-        if (nicknameInput == null)
-            nicknameInput = transform.Find("NicknamePopup/PopupWindow/NicknameInputField")?.GetComponent<TMP_InputField>();
-        if (errorText == null)
-            errorText = transform.Find("NicknamePopup/PopupWindow/ErrorText")?.GetComponent<TMP_Text>();
-
         if (nicknameInput != null)
         {
             nicknameInput.characterLimit = MaximumNicknameLength;
@@ -33,26 +27,20 @@ public sealed class NicknamePopupController : MonoBehaviour
             nicknameInput.onSubmit.AddListener(HandleSubmit);
         }
 
-        string savedName = CurrentNickname;
-        bool needsNickname = string.IsNullOrWhiteSpace(savedName);
-        if (popup != null)
-        {
-            popup.SetActive(needsNickname);
-            if (needsNickname) popup.transform.SetAsLastSibling();
-        }
+        if (string.IsNullOrWhiteSpace(CurrentNickname)) OpenNicknamePopup();
+        else if (popup != null) popup.SetActive(false);
+    }
 
+    public void OpenNicknamePopup()
+    {
+        if (popup == null) return;
         if (errorText != null) errorText.text = string.Empty;
-        if (needsNickname)
+        popup.transform.SetAsLastSibling();
+        popup.SetActive(true);
+        if (nicknameInput != null)
         {
-            if (nicknameInput != null)
-            {
-                nicknameInput.text = string.Empty;
-                nicknameInput.ActivateInputField();
-            }
-        }
-        else
-        {
-            UpdatePlayerNameLabels(savedName);
+            nicknameInput.SetTextWithoutNotify(CurrentNickname);
+            nicknameInput.ActivateInputField();
         }
     }
 
@@ -85,11 +73,9 @@ public sealed class NicknamePopupController : MonoBehaviour
         CurrentNickname = nickname;
         PlayerPrefs.SetString(PlayerNameKey, nickname);
         PlayerPrefs.Save();
-        UpdatePlayerNameLabels(nickname);
-        foreach (LiarPainterNetworkPlayer player in FindObjectsByType<LiarPainterNetworkPlayer>(FindObjectsSortMode.None))
-        {
-            if (player.IsOwner && player.IsSpawned) player.UpdateLocalNickname(nickname);
-        }
+        var playerObject = Unity.Netcode.NetworkManager.Singleton?.LocalClient?.PlayerObject;
+        if (playerObject != null && playerObject.TryGetComponent(out LiarPainterNetworkPlayer player) && player.IsSpawned)
+            player.UpdateLocalNickname(nickname);
         if (popup != null) popup.SetActive(false);
     }
 
@@ -99,12 +85,4 @@ public sealed class NicknamePopupController : MonoBehaviour
         nicknameInput?.ActivateInputField();
     }
 
-    private void UpdatePlayerNameLabels(string nickname)
-    {
-        foreach (TMP_Text label in GetComponentsInChildren<TMP_Text>(true)
-                     .Where(text => text.name == "PlayerNameText"))
-        {
-            label.text = $"PLAYER  |  {nickname}";
-        }
-    }
 }

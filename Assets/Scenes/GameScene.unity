@@ -436,9 +436,17 @@ PrefabInstance:
       propertyPath: warningText
       value: 
       objectReference: {fileID: 105587296}
+    - target: {fileID: 3031879234871423662, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3847767326765314014, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_text
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5199369243306297801, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 5342636206591846877, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_Pivot.x
@@ -709,9 +717,17 @@ PrefabInstance:
       propertyPath: warningText
       value: 
       objectReference: {fileID: 139671078}
+    - target: {fileID: 3031879234871423662, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3847767326765314014, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_text
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5199369243306297801, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 5342636206591846877, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_Pivot.x
@@ -1147,7 +1163,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LiarPainterGameHudController
   topicText: {fileID: 1365049331}
   roundText: {fileID: 1168204139}
-  timerText: {fileID: 0}
+  timerText: {fileID: 807511789}
   gameStatusText: {fileID: 1254347807}
   personalProgressGroup: {fileID: 1753825578}
   drawingCanvas: {fileID: 773372348}
@@ -1179,6 +1195,7 @@ MonoBehaviour:
   historyScroll: {fileID: 842148670}
   chatPopup: {fileID: 1440573799}
   latestMessageText: {fileID: 1028838808}
+  settingsController: {fileID: 2105644055}
 --- !u!114 &194989570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1454,9 +1471,17 @@ PrefabInstance:
       propertyPath: warningText
       value: 
       objectReference: {fileID: 243538486}
+    - target: {fileID: 3031879234871423662, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3847767326765314014, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_text
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5199369243306297801, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 5342636206591846877, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_Pivot.x
@@ -4892,6 +4917,7 @@ MonoBehaviour:
   strokeLayer: 31
   inputEnabled: 1
   networkSendInterval: 0.05
+  outputImage: {fileID: 41678378}
 --- !u!120 &773372349
 LineRenderer:
   serializedVersion: 3
@@ -5014,6 +5040,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9e43b27c87171d4198aebe577685836, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AppraisalInteractionController
+  label: {fileID: 791413021}
+  labelRoot: {fileID: 1593794972}
+  connector: {fileID: 2118014211}
 --- !u!1 &785019778
 GameObject:
   m_ObjectHideFlags: 0
@@ -8169,8 +8198,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -25, y: -5}
-  m_SizeDelta: {x: 340, y: -210}
+  m_AnchoredPosition: {x: -15, y: -5}
+  m_SizeDelta: {x: 360, y: -210}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!1 &1270820286
 GameObject:
@@ -8365,9 +8394,17 @@ PrefabInstance:
       propertyPath: warningText
       value: 
       objectReference: {fileID: 1282211271}
+    - target: {fileID: 3031879234871423662, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3847767326765314014, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_text
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5199369243306297801, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 5342636206591846877, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_Pivot.x
@@ -8764,6 +8801,14 @@ PrefabInstance:
       propertyPath: warningText
       value: 
       objectReference: {fileID: 1384583653}
+    - target: {fileID: 3031879234871423662, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5199369243306297801, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 5342636206591846877, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -9253,9 +9298,17 @@ PrefabInstance:
       propertyPath: warningText
       value: 
       objectReference: {fileID: 1473625252}
+    - target: {fileID: 3031879234871423662, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3847767326765314014, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_text
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5199369243306297801, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 5342636206591846877, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_Pivot.x
@@ -10074,7 +10127,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: -100, y: -40}
-  m_SizeDelta: {x: 100, y: 52}
+  m_SizeDelta: {x: 120, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1546086303
 MonoBehaviour:
@@ -11980,9 +12033,17 @@ PrefabInstance:
       propertyPath: warningText
       value: 
       objectReference: {fileID: 1828000215}
+    - target: {fileID: 3031879234871423662, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3847767326765314014, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_text
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5199369243306297801, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 5342636206591846877, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_Pivot.x
@@ -12552,8 +12613,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 25, y: -5}
-  m_SizeDelta: {x: 340, y: -210}
+  m_AnchoredPosition: {x: 15, y: -5}
+  m_SizeDelta: {x: 360, y: -210}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!1 &1859605381
 GameObject:
@@ -12978,6 +13039,7 @@ GameObject:
   - component: {fileID: 1874718209}
   - component: {fileID: 1874718208}
   - component: {fileID: 1874718207}
+  - component: {fileID: 1874718211}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
@@ -13069,6 +13131,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1874718211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874718206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e252966129a7c0b48ae1c2a0566f0bb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LiarPainterSessionHud
+  titleText: {fileID: 292046350}
 --- !u!1 &1881786294
 GameObject:
   m_ObjectHideFlags: 0
@@ -14346,9 +14421,17 @@ PrefabInstance:
       propertyPath: warningText
       value: 
       objectReference: {fileID: 2033076696}
+    - target: {fileID: 3031879234871423662, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3847767326765314014, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_text
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5199369243306297801, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
+      propertyPath: m_fontSize
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 5342636206591846877, guid: 5e5a6808e903d8c4489b93ea52db498f, type: 3}
       propertyPath: m_Pivot.x

@@ -11,35 +11,25 @@ using UnityEngine.UI;
 public sealed class RoomNetworkUIController : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "GameScene";
-    private GameObject roomBrowserPanel, createRoomPopup, passwordRow, roomItemTemplate, emptyRoomMessage, loadingPanel;
-    private TMP_InputField roomNameSearchInput, roomNameInput, joinCodeInput;
-    private TMP_Dropdown privacyDropdown;
+    [SerializeField] private GameObject roomBrowserPanel, createRoomPopup, passwordRow, roomItemTemplate, emptyRoomMessage, loadingPanel;
+    [SerializeField] private TMP_InputField roomNameSearchInput, roomNameInput, joinCodeInput;
+    [SerializeField] private TMP_Dropdown privacyDropdown;
     [SerializeField] private Toggle publicRoomToggle;
     [SerializeField] private Toggle privateRoomToggle;
-    private TMP_Text loadingText, joinCodeError;
-    private Transform roomListContent;
+    [SerializeField] private TMP_Text loadingText, joinCodeError;
+    [SerializeField] private Transform roomListContent;
     private GameObject joinCodePopup;
     private ISessionInfo codeSelectedRoom;
     private bool refreshingRooms;
-    private GameObject roomEntryNotice;
-    private TMP_Text roomEntryMessage;
+    [SerializeField] private GameObject roomEntryNotice;
+    [SerializeField] private TMP_Text roomEntryMessage;
     private readonly List<ISessionInfo> cachedRooms = new List<ISessionInfo>();
 
     private void Awake()
     {
         Transform canvas = transform;
-        roomBrowserPanel = canvas.Find("RoomBrowserPanel")?.gameObject;
-        createRoomPopup = canvas.Find("CreateRoomPopup")?.gameObject;
-        roomNameSearchInput = canvas.Find("RoomBrowserPanel/SearchArea/SearchInputField")?.GetComponent<TMP_InputField>();
-        roomNameInput = canvas.Find("CreateRoomPopup/PopupWindow/RoomNameRow/InputField")?.GetComponent<TMP_InputField>();
         if (roomNameInput != null) roomNameInput.characterLimit = LiarPainterSessionManager.MaximumRoomNameLength;
         canvas.Find("CreateRoomPopup/PopupWindow/MaxPlayersRow")?.gameObject.SetActive(false);
-        privacyDropdown = canvas.Find("CreateRoomPopup/PopupWindow/PrivateRoomRow/Dropdown")?.GetComponent<TMP_Dropdown>();
-        passwordRow = canvas.Find("CreateRoomPopup/PopupWindow/PasswordRow")?.gameObject;
-        roomListContent = canvas.Find("RoomBrowserPanel/RoomListScrollView/Viewport/Content");
-        emptyRoomMessage = canvas.Find("RoomBrowserPanel/EmptyRoomMessage")?.gameObject;
-        loadingPanel = canvas.Find("RoomBrowserPanel/LoadingPanel")?.gameObject;
-        loadingText = canvas.Find("RoomBrowserPanel/LoadingPanel/LoadingText")?.GetComponent<TMP_Text>();
 
         if (roomBrowserPanel != null) roomBrowserPanel.SetActive(false);
         if (createRoomPopup != null) createRoomPopup.SetActive(false);
@@ -47,8 +37,6 @@ public sealed class RoomNetworkUIController : MonoBehaviour
         PrepareRoomItemTemplate();
         ConfigurePrivacyToggles();
         ConnectJoinCodePopup();
-        roomEntryNotice = canvas.Find("RoomEntryNoticePopup")?.gameObject;
-        roomEntryMessage = canvas.Find("RoomEntryNoticePopup/PopupWindow/Guide")?.GetComponent<TMP_Text>();
         if (roomEntryNotice != null) roomEntryNotice.SetActive(false);
         ConfigureRoomNameSearch(canvas);
         if (publicRoomToggle == null && privacyDropdown != null)

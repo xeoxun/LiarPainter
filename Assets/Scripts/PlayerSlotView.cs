@@ -76,7 +76,6 @@ public sealed class PlayerSlotView : MonoBehaviour
 
     public void SetMissedTurn(int turn)
     {
-        if (warningText == null) warningText = GetComponentsInChildren<TMP_Text>(true).FirstOrDefault(t => t.name == "WarningText");
         if (warningText != null) { warningText.text = turn > 0 ? $"{turn}번째 - 그림 미작성" : string.Empty; warningText.gameObject.SetActive(turn > 0); }
     }
     private bool hasPrivateAssignment;
@@ -90,9 +89,6 @@ public sealed class PlayerSlotView : MonoBehaviour
 
     private void RefreshStatusVisibility()
     {
-        if (statusText == null)
-            statusText = GetComponentsInChildren<TMP_Text>(true)
-                .FirstOrDefault(text => text.name == "StateText" || text.name == "StatusText");
         if (statusText != null)
             statusText.gameObject.SetActive(!gameInProgress && !hasPrivateAssignment);
     }
@@ -101,8 +97,6 @@ public sealed class PlayerSlotView : MonoBehaviour
     {
         if (!IsOccupied || !IsLocalPlayer) { ClearPrivateAssignment(); return; }
         hasPrivateAssignment = true;
-        if (privateRoleText == null) privateRoleText = transform.Find("PrivateRoleText")?.GetComponent<TMP_Text>();
-        if (privateKeywordText == null) privateKeywordText = transform.Find("PrivateKeywordText")?.GetComponent<TMP_Text>();
         if (privateRoleText != null)
         {
             privateRoleText.text = "직업: " + (assignment.VisibleRole switch
@@ -124,8 +118,6 @@ public sealed class PlayerSlotView : MonoBehaviour
     public void ClearPrivateAssignment()
     {
         hasPrivateAssignment = false;
-        if (privateRoleText == null) privateRoleText = transform.Find("PrivateRoleText")?.GetComponent<TMP_Text>();
-        if (privateKeywordText == null) privateKeywordText = transform.Find("PrivateKeywordText")?.GetComponent<TMP_Text>();
         foreach (var label in new[] { privateRoleText, privateKeywordText })
             if (label != null) { label.text = string.Empty; label.gameObject.SetActive(false); }
         RefreshReadyControls();
@@ -137,7 +129,6 @@ public sealed class PlayerSlotView : MonoBehaviour
     public void SetVoteCount(int count)
     {
         receivedVotes = Mathf.Max(0, count);
-        if (voteCountText == null) voteCountText = transform.Find("VoteCountText")?.GetComponent<TMP_Text>();
         if (voteCountText == null) return;
         voteCountText.text = $"{receivedVotes}표";
         voteCountText.gameObject.SetActive(voting && IsOccupied);
@@ -148,7 +139,6 @@ public sealed class PlayerSlotView : MonoBehaviour
     public void SetVoteState(bool votingPhase, bool canVoteForSlot, bool selected)
     {
         voting = votingPhase;
-        if (voteButton == null) voteButton = transform.Find("VoteButton")?.GetComponent<UnityEngine.UI.Button>();
         if (voteButton != null)
         {
             voteButton.gameObject.SetActive(votingPhase && canVoteForSlot && IsOccupied);

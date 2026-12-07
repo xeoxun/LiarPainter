@@ -13,7 +13,7 @@ public sealed class NetworkChatUIController : MonoBehaviour
     [SerializeField] private TMP_Text latestMessageText;
     private readonly Queue<string> messages = new();
     private float nextSendTime;
-    private MainMenuSettingsController settingsController;
+    [SerializeField] private MainMenuSettingsController settingsController;
     public static bool IsTyping { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -49,9 +49,6 @@ public sealed class NetworkChatUIController : MonoBehaviour
 
     private void ToggleSettings()
     {
-        if (settingsController == null)
-            settingsController = FindObjectsByType<MainMenuSettingsController>(FindObjectsInactive.Include, FindObjectsSortMode.None)
-                .FirstOrDefault(controller => controller.gameObject.scene == gameObject.scene);
         if (settingsController != null) settingsController.ToggleSettings();
     }
     public void ToggleChat() => SetChatOpen(chatPopup != null && !chatPopup.activeSelf);
@@ -114,15 +111,8 @@ public sealed class NetworkChatUIController : MonoBehaviour
     public void EnsureUI()
     {
         // Bind authored scene UI only. Design and layout belong to the scene/prefab.
-        if (latestMessageText == null)
-            latestMessageText = transform.Find("Footer/LatestChatPreview/LatestChatText")?.GetComponent<TMP_Text>();
         if (latestMessageText != null) latestMessageText.text = messages.LastOrDefault() ?? string.Empty;
-        if (chatPopup == null) chatPopup = transform.Find("ChatPopup")?.gameObject;
         if (chatPopup == null) return;
-        var popup = chatPopup.transform;
-        if (chatInput == null) chatInput = popup.Find("ChatInput")?.GetComponent<TMP_InputField>();
-        if (historyScroll == null) historyScroll = popup.Find("ChatScrollView")?.GetComponent<UnityEngine.UI.ScrollRect>();
-        if (historyText == null) historyText = popup.Find("ChatScrollView/Viewport/Content/ChatHistory")?.GetComponent<TMP_Text>();
         if (chatInput != null) { chatInput.characterLimit = 120; chatInput.richText = false; }
         if (historyText != null) historyText.text = string.Join("\n", messages);
         chatPopup.SetActive(false);

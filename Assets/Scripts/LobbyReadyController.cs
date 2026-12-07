@@ -88,7 +88,7 @@ public sealed class LobbyReadyController : MonoBehaviour
 
     private void TryBindNetworkCoordinator()
     {
-        LiarPainterNetworkGameCoordinator found = FindFirstObjectByType<LiarPainterNetworkGameCoordinator>();
+        LiarPainterNetworkGameCoordinator found = GetComponent<LiarPainterNetworkGameCoordinator>();
         if (found == networkCoordinator) return;
         UnbindNetworkCoordinator();
         networkCoordinator = found;

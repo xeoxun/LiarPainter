@@ -74,17 +74,10 @@ public sealed class LiarPainterGameHudController : MonoBehaviour
 
     private void Awake()
     {
-        TMP_Text[] texts = GetComponentsInChildren<TMP_Text>(true);
 
-        if (topicText == null) topicText = texts.FirstOrDefault(text => text.name == "TopicText");
-        if (roundText == null) roundText = texts.FirstOrDefault(text => text.name == "RoundText");
-        if (timerText == null) timerText = texts.FirstOrDefault(text => string.Equals(text.name, "TimerText", StringComparison.OrdinalIgnoreCase));
-        if (gameStatusText == null) gameStatusText = texts.FirstOrDefault(text => text.name == "GameStatusText");
-        if (drawingCanvas == null) drawingCanvas = GetComponentInChildren<DrawingCanvasLineRenderer>(true);
 
         networkCoordinator = GetComponent<LiarPainterNetworkGameCoordinator>();
 
-        EnsureAssignmentPopup();
         EnsurePersonalProgressPopup();
         votingSlots = GetComponentsInChildren<PlayerSlotView>(true);
         foreach (var slot in votingSlots) slot.VoteButtonClicked += HandleVoteClicked;
@@ -391,7 +384,6 @@ public sealed class LiarPainterGameHudController : MonoBehaviour
 
     private void SetTopic(string question)
     {
-        if (topicText == null) return;
         topicText.text = string.IsNullOrWhiteSpace(question) ? "질문 공개 대기 중.." : $"{question}";
     }
 
@@ -421,7 +413,6 @@ public sealed class LiarPainterGameHudController : MonoBehaviour
 
     private void SetRound(int current, int total)
     {
-        if (roundText == null) return;
         roundText.text = displayedPhase switch
         {
             LiarPainterGamePhase.RoleReveal or LiarPainterGamePhase.QuestionReveal => "키워드 및 직업 확인",
@@ -444,7 +435,6 @@ public sealed class LiarPainterGameHudController : MonoBehaviour
         SetRound(networkCoordinator != null ? networkCoordinator.AnonymousTurn.Value : 0,
             networkCoordinator != null ? networkCoordinator.DrawingPlayerCount.Value : 0);
 
-        if (gameStatusText == null) return;
 
         if (phase == LiarPainterGamePhase.RoleReveal ||
             phase == LiarPainterGamePhase.QuestionReveal ||
@@ -505,7 +495,6 @@ public sealed class LiarPainterGameHudController : MonoBehaviour
     {
         foreach (var slot in GetComponentsInChildren<PlayerSlotView>(true))
             if (slot.IsLocalPlayer) slot.ShowPrivateAssignment(assignment);
-        EnsureAssignmentPopup();
         if (assignmentPopup == null || assignmentRoleText == null || assignmentKeywordText == null || assignmentGuideText == null) return;
         assignmentRoleText.text = assignment.VisibleRole switch
         {
@@ -539,17 +528,4 @@ public sealed class LiarPainterGameHudController : MonoBehaviour
         if (assignmentGuideText != null) assignmentGuideText.text = string.Empty;
     }
 
-    public void EnsureAssignmentPopup()
-    {
-        if (assignmentPopup == null)
-            assignmentPopup = transform.Find("PrivateAssignmentPopup")?.gameObject;
-
-        if (assignmentPopup == null) return;
-
-        Transform popupWindow = assignmentPopup.transform.Find("PopupWindow");
-
-        if (assignmentRoleText == null) assignmentRoleText = popupWindow?.Find("RoleText")?.GetComponent<TMP_Text>();
-        if (assignmentKeywordText == null) assignmentKeywordText = popupWindow?.Find("KeywordText")?.GetComponent<TMP_Text>();
-        if (assignmentGuideText == null) assignmentGuideText = popupWindow?.Find("GuideText")?.GetComponent<TMP_Text>();
-    }
 }

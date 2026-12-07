@@ -9,9 +9,9 @@ public sealed class AppraisalInteractionController : MonoBehaviour, IPointerMove
     private DrawingCanvasLineRenderer drawing;
     private LiarPainterNetworkGameCoordinator coordinator;
     private LineRenderer hovered;
-    private TMP_Text label;
-    private RectTransform labelRoot;
-    private UnityEngine.UI.Image connector;
+    [SerializeField] private TMP_Text label;
+    [SerializeField] private RectTransform labelRoot;
+    [SerializeField] private UnityEngine.UI.Image connector;
     private Vector3 anchor;
     private bool used, pending;
     private int requestedStroke;
@@ -25,9 +25,6 @@ public sealed class AppraisalInteractionController : MonoBehaviour, IPointerMove
 
     public void EnsureUI()
     {
-        labelRoot = transform.Find("AppraisalLabel") as RectTransform;
-        label = labelRoot != null ? labelRoot.GetComponentInChildren<TMP_Text>(true) : null;
-        connector = transform.Find("AppraisalConnector")?.GetComponent<UnityEngine.UI.Image>();
         if (label != null) label.raycastTarget = false;
         if (labelRoot != null) labelRoot.gameObject.SetActive(false);
         if (connector != null) { connector.raycastTarget = false; connector.gameObject.SetActive(false); }
